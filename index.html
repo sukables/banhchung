@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bánh Chưng - Chúc Mừng Năm Mới 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--do:#a80f14;--vang:#ffd45c;--kem:#fff6e0;--xanh:#2f5a18}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.65;color:var(--kem);overflow-x:hidden;
+    background:radial-gradient(circle at 50% 0,#d42a22,var(--do) 40%,#6d060b)}
+  h1,h2{font-family:'Dancing Script',cursive;color:var(--vang);text-align:center;line-height:1.25}
+  h1{font-size:clamp(2.8rem,11vw,5.5rem);text-shadow:0 4px 12px #0006}
+  h2{font-size:2.4rem;margin-bottom:18px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  #hieuung{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+  header{position:relative;text-align:center;padding:130px 18px 30px}
+  .long-den{position:absolute;top:0;width:56px;transform-origin:top center;animation:lac 3s ease-in-out infinite alternate}
+  .long-den.trai{left:7%}
+  .long-den.phai{right:7%;animation-delay:-1.5s}
+  .long-den i{display:block;width:2px;height:30px;background:var(--vang);margin:0 auto}
+  .long-den b{display:flex;align-items:center;justify-content:center;height:64px;border-radius:50%;background:#e8231c;border:3px solid var(--vang);
+    color:var(--vang);font-size:1.3rem;box-shadow:0 0 24px #ffb30088}
+  .long-den s{display:block;width:12px;height:28px;margin:0 auto;background:repeating-linear-gradient(90deg,var(--vang) 0 2px,transparent 2px 4px)}
+  @keyframes lac{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+  .nam{font-weight:800;font-size:1.25rem;letter-spacing:3px}
+  .gui{font-size:1.2rem;min-height:2em;color:var(--vang);font-weight:600}
+  .banh{display:block;width:100%;max-width:440px;margin:16px auto;filter:drop-shadow(0 14px 14px #0007);animation:noi 4s ease-in-out infinite}
+  @keyframes noi{50%{transform:translateY(-10px)}}
+
+  .dem{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .dem div{background:var(--kem);color:var(--do);border-radius:14px;min-width:74px;padding:8px;border-bottom:5px solid var(--vang)}
+  .dem b{display:block;font-size:1.8rem;line-height:1.2}
+
+  button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:50px;padding:12px 24px;margin:6px;
+    background:var(--vang);color:#7a0a0e;box-shadow:0 5px 0 #b8860b}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 #b8860b}
+  input{font:inherit;border:2px solid var(--vang);border-radius:50px;padding:10px 18px;width:min(100%,280px);background:var(--kem)}
+
+  section{padding:36px 0}
+  .khung{background:var(--kem);color:#4a1a0a;border-radius:22px;padding:28px 22px;border:3px solid var(--vang);box-shadow:0 10px 30px #0004}
+  .khung h2{color:var(--do)}
+  .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .nl{background:#fff;border-radius:14px;padding:14px;text-align:center;border-top:6px solid var(--xanh)}
+  .nl strong{display:block;color:var(--xanh)}
+  ol{padding-left:22px}
+  li{margin-bottom:8px}
+  li::marker{color:var(--do);font-weight:800}
+
+  .loc{text-align:center}
+  #loichuc{min-height:3.4em;margin:12px auto;max-width:520px;font-size:1.25rem;font-weight:600;color:var(--do)}
+  #loichuc.hien{animation:bat .5s}
+  @keyframes bat{from{opacity:0;transform:scale(.7)}}
+
+  .hoa-goc{position:absolute;top:0;width:min(30vw,210px);pointer-events:none;opacity:.95}
+  .hoa-goc.dao{left:0;top:130px}
+  .hoa-goc.mai{right:0;top:130px;transform:scaleX(-1)}
+
+  footer{text-align:center;padding:30px 18px 50px;font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--vang)}
+  @media (max-width:700px){.hoa-goc{display:none}.long-den{width:44px}.long-den b{height:52px;font-size:1rem}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="hieuung" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hoa" viewBox="-12 -12 24 24">
+    <g fill="currentColor">
+      <circle cy="-6" r="5.5"/><circle cy="-6" r="5.5" transform="rotate(72)"/><circle cy="-6" r="5.5" transform="rotate(144)"/>
+      <circle cy="-6" r="5.5" transform="rotate(216)"/><circle cy="-6" r="5.5" transform="rotate(288)"/>
+    </g>
+    <circle r="3.2" fill="#ff8f00"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="long-den trai"><i></i><b>Phúc</b><s></s></div>
+  <div class="long-den phai"><i></i><b>Lộc</b><s></s></div>
+
+  <!-- Cành đào -->
+  <svg class="hoa-goc dao" viewBox="0 0 200 200" aria-hidden="true" style="color:#ff93b8">
+    <path d="M0 40C50 50 80 80 110 110S160 140 175 175M60 62C80 40 110 42 135 25M110 110C105 135 80 150 75 175" fill="none" stroke="#5a2d12" stroke-width="5" stroke-linecap="round"/>
+    <use href="#hoa" x="25" y="30" width="34" height="34"/><use href="#hoa" x="80" y="28" width="28" height="28"/><use href="#hoa" x="120" y="8" width="34" height="34"/>
+    <use href="#hoa" x="70" y="75" width="38" height="38"/><use href="#hoa" x="125" y="115" width="30" height="30"/><use href="#hoa" x="158" y="158" width="34" height="34"/>
+    <use href="#hoa" x="60" y="155" width="30" height="30"/><use href="#hoa" x="85" y="125" width="22" height="22"/>
+  </svg>
+  <!-- Cành mai -->
+  <svg class="hoa-goc mai" viewBox="0 0 200 200" aria-hidden="true" style="color:#ffd814">
+    <path d="M0 40C50 50 80 80 110 110S160 140 175 175M60 62C80 40 110 42 135 25M110 110C105 135 80 150 75 175" fill="none" stroke="#5a2d12" stroke-width="5" stroke-linecap="round"/>
+    <use href="#hoa" x="25" y="30" width="34" height="34"/><use href="#hoa" x="80" y="28" width="28" height="28"/><use href="#hoa" x="120" y="8" width="34" height="34"/>
+    <use href="#hoa" x="70" y="75" width="38" height="38"/><use href="#hoa" x="125" y="115" width="30" height="30"/><use href="#hoa" x="158" y="158" width="34" height="34"/>
+    <use href="#hoa" x="60" y="155" width="30" height="30"/><use href="#hoa" x="85" y="125" width="22" height="22"/>
+  </svg>
+
+  <h1>Chúc Mừng<br>Năm Mới</h1>
+  <p class="nam">XUÂN ĐINH MÙI 2027</p>
+  <p class="gui" id="gui">Kính chúc cả nhà an khang thịnh vượng!</p>
+
+  <!-- Bánh chưng -->
+  <svg class="banh" viewBox="0 0 340 235" role="img" aria-label="Bánh chưng xanh và miếng bánh cắt đôi">
+    <ellipse cx="165" cy="185" rx="145" ry="24" fill="#0004"/>
+    <polygon points="40,110 200,125 280,70 130,58" fill="#55862c"/>
+    <polygon points="40,110 200,125 200,180 40,165" fill="#3b6a1e"/>
+    <polygon points="200,125 280,70 280,125 200,180" fill="#294e13"/>
+    <g stroke="#8fbf55" stroke-width="1.5" opacity=".55" fill="none">
+      <path d="M55 108L180 70M80 114L220 72M130 120L255 76M50 125L190 160M55 150L185 172M208 140L272 90M208 165L272 120"/>
+    </g>
+    <g stroke="#e9d9a0" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M93 115L180 62L180 62M93 115V170"/>
+      <path d="M147 120L230 66M147 120V175"/>
+      <path d="M70 93L227 107V162"/>
+      <path d="M100 75L253 88V143"/>
+    </g>
+    <g>
+      <rect x="222" y="142" width="100" height="82" rx="10" fill="#2f5a18"/>
+      <rect x="229" y="149" width="86" height="68" rx="7" fill="#c3dc86"/>
+      <rect x="244" y="161" width="56" height="44" rx="14" fill="#f6cd45"/>
+      <rect x="256" y="173" width="32" height="20" rx="7" fill="#e58f7d"/>
+      <path d="M259 180q13 -5 26 1" stroke="#fff2e6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <p>Còn lại đến Tết Nguyên Đán (06/02/2027)</p>
+  <div class="dem" id="dem">
+    <div><b id="ngay">0</b>Ngày</div>
+    <div><b id="gio">0</b>Giờ</div>
+    <div><b id="phut">0</b>Phút</div>
+    <div><b id="giay">0</b>Giây</div>
+  </div>
+  <button id="phaohoa">🎆 Bắn pháo hoa</button>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="khung">
+      <h2>Sự tích bánh chưng</h2>
+      <p>Tương truyền vào đời Hùng Vương thứ sáu, nhà vua muốn chọn người nối ngôi nên bảo các con dâng lễ vật cúng tổ tiên. Trong khi các anh em đi tìm của ngon vật lạ, hoàng tử <b>Lang Liêu</b> dùng chính hạt gạo quê nhà làm ra <b>bánh chưng</b> vuông tượng trưng cho Đất và <b>bánh giầy</b> tròn tượng trưng cho Trời. Vua cha cảm động trước tấm lòng ấy và truyền ngôi cho chàng.</p>
+      <p style="margin-top:10px">Từ đó, nồi bánh chưng đỏ lửa trở thành hình ảnh của sự sum vầy và lòng biết ơn mỗi độ Tết đến.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="khung">
+      <h2>Nguyên liệu</h2>
+      <div class="luoi">
+        <div class="nl"><strong>Gạo nếp</strong>Hạt tròn, dẻo thơm</div>
+        <div class="nl"><strong>Đậu xanh</strong>Đãi sạch vỏ</div>
+        <div class="nl"><strong>Thịt ba chỉ</strong>Ướp muối, tiêu</div>
+        <div class="nl"><strong>Lá dong</strong>Rửa sạch, lau khô</div>
+        <div class="nl"><strong>Lạt giang</strong>Chẻ mỏng, ngâm mềm</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="khung">
+      <h2>Cách làm</h2>
+      <ol>
+        <li>Ngâm gạo nếp và đậu xanh vài giờ (hoặc qua đêm), để ráo rồi trộn chút muối.</li>
+        <li>Thái thịt miếng to, ướp muối và tiêu cho thấm.</li>
+        <li>Xếp lá dong vào khuôn, lần lượt cho gạo, đậu, thịt, đậu rồi gạo.</li>
+        <li>Gói chặt tay, buộc lạt vuông vắn.</li>
+        <li>Luộc ngập nước khoảng 10–12 giờ, thường xuyên châm thêm nước sôi.</li>
+        <li>Vớt bánh, rửa qua nước lạnh và ép cho bánh chắc, dền.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="khung loc">
+      <h2>Hái lộc đầu xuân</h2>
+      <p id="loichuc">Bấm nút để nhận lời chúc của bạn 🧧</p>
+      <button id="hailoc">Hái lộc</button>
+      <p style="margin-top:18px">Gửi thiệp cho người thân:</p>
+      <input id="ten" maxlength="40" placeholder="Nhập tên người nhận..." aria-label="Tên người nhận">
+    </div>
+  </section>
+</main>
+
+<footer>Tết đủ đầy, nhà sum vầy 🌸</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* Đếm ngược tới mùng 1 Tết (giờ Việt Nam) */
+const TET = new Date('2027-02-06T00:00:00+07:00').getTime();
+function demNguoc() {
+  const con = Math.max(0, TET - Date.now());
+  $('ngay').textContent = Math.floor(con / 86400000);
+  $('gio').textContent = Math.floor(con / 3600000) % 24;
+  $('phut').textContent = Math.floor(con / 60000) % 60;
+  $('giay').textContent = Math.floor(con / 1000) % 60;
+}
+demNguoc();
+setInterval(demNguoc, 1000);
+
+/* Lời chúc */
+const LOI_CHUC = [
+  'An khang thịnh vượng, vạn sự như ý!',
+  'Sức khỏe dồi dào, cả năm bình an!',
+  'Tiền vào như nước, lộc đến đầy nhà!',
+  'Học hành tấn tới, thi đâu đỗ đó!',
+  'Công việc hanh thông, mã đáo thành công!',
+  'Gia đình hạnh phúc, tiếng cười đầy ắp!',
+  'Năm mới niềm vui mới, ước gì được nấy!'
+];
+let truocDo = -1;
+$('hailoc').addEventListener('click', () => {
+  let i;
+  do { i = Math.floor(Math.random() * LOI_CHUC.length); } while (i === truocDo);
+  truocDo = i;
+  const p = $('loichuc');
+  p.textContent = '🧧 ' + LOI_CHUC[i];
+  p.classList.remove('hien');
+  void p.offsetWidth;
+  p.classList.add('hien');
+  banPhaoHoa(2);
+});
+
+$('ten').addEventListener('input', e => {
+  const ten = e.target.value.trim();
+  $('gui').textContent = ten ? `Gửi ${ten}: Chúc năm mới an khang thịnh vượng!` : 'Kính chúc cả nhà an khang thịnh vượng!';
+});
+
+/* Hoa rơi và pháo hoa */
+const cv = $('hieuung'), c = cv.getContext('2d');
+let W, H;
+function doiCo() {
+  const d = window.devicePixelRatio || 1;
+  W = window.innerWidth;
+  H = window.innerHeight;
+  cv.width = W * d;
+  cv.height = H * d;
+  c.setTransform(d, 0, 0, d, 0, 0);
+}
+doiCo();
+window.addEventListener('resize', doiCo);
+
+const itChuyenDong = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canhHoa = Array.from({length: itChuyenDong ? 0 : 28}, () => ({
+  x: Math.random() * W, y: Math.random() * H, r: 4 + Math.random() * 4,
+  v: .4 + Math.random() * .9, goc: Math.random() * 6.28,
+  mau: Math.random() < .5 ? '#ffa8c5' : '#ffdc3d'
+}));
+let hat = [];
+
+function no(x, y) {
+  const mau = [45, 55, 330, 190, 110][Math.floor(Math.random() * 5)];
+  for (let i = 0; i < 60; i++) {
+    const a = Math.random() * 6.28, s = 1 + Math.random() * 4;
+    hat.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, song: 1, mau: `hsl(${mau},100%,68%)`});
+  }
+}
+function banPhaoHoa(soLan) {
+  for (let i = 0; i < soLan; i++)
+    setTimeout(() => no(W * (.15 + Math.random() * .7), H * (.12 + Math.random() * .4)), i * 280);
+}
+$('phaohoa').addEventListener('click', () => banPhaoHoa(7));
+
+function ve() {
+  c.clearRect(0, 0, W, H);
+  for (const h of canhHoa) {
+    h.y += h.v;
+    h.goc += .02;
+    h.x += Math.sin(h.goc) * .7;
+    if (h.y > H + 10) { h.y = -10; h.x = Math.random() * W; }
+    c.fillStyle = h.mau;
+    c.beginPath();
+    c.ellipse(h.x, h.y, h.r, h.r * .6, h.goc, 0, 6.28);
+    c.fill();
+  }
+  hat = hat.filter(p => p.song > 0);
+  for (const p of hat) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vx *= .98;
+    p.vy = p.vy * .98 + .04;
+    p.song -= .013;
+    c.globalAlpha = Math.max(0, p.song);
+    c.fillStyle = p.mau;
+    c.beginPath();
+    c.arc(p.x, p.y, 2.4, 0, 6.28);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+  requestAnimationFrame(ve);
+}
+ve();
+if (!itChuyenDong) banPhaoHoa(4);
+</script>
+</body>
+</html>
